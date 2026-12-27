@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Begum | Virtual boutique</title>
+<meta name="description" content="A virtual fashion boutique made from real photos. Dresses hang on a brass rail and move like cloth, price tags swing, rooms slide sideways, a piece comes forward over a blurred room and drops into a shopping bag. Has a size guide, product grid, cart, demo checkout and sales report. Online clothing store demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600&family=Anek+Devanagari:wght@400;600&family=Anek+Latin:wght@400;500;600&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="cv" aria-label="Begum virtual boutique"></canvas>
+  <div id="hot"></div>
+  <header><button id="b-menu" class="ico"></button><button id="b-shop">Shop</button></header>
+  <button id="b-prev" class="ico arrow"></button><button id="b-next" class="ico arrow"></button>
+  <p id="hint"></p>
+  <div id="pic" hidden></div>
+  <aside id="prod"></aside>
+  <nav><div id="rooms"></div><button id="b-bag"></button></nav>
+  <div id="toast" role="status"></div>
+  <div id="load"><div><h1>Begum</h1><b><i></i></b><p>Opening the boutique</p></div></div>
+</main>
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="box"><div class="dh"><h2 id="dlg-t"></h2><button class="ico" id="dlg-x"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="dlg-b"></div></div></dialog>
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>

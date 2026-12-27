@@ -69,9 +69,8 @@ Begum/
 │   ├── ui.js               product panel, cart, checkout, shop page, menu
 │   └── report.js           sales report
 ├── img/                    website me use hone wali photos (background hata hua)
-├── originals/              AI se bani asli photos, bina badlaav
-├── tools/prepare_photos.py originals/ se img/ banane wala script
-├── PROMPTS.md              saari photos ke AI prompts
+├── originals/              asli photos (sirf PC par, GitHub par nahi)
+├── tools/prepare_photos.py originals/ se img/ banane wala script (sirf PC par)
 └── package.json            npm start ke liye
 ```
 
@@ -80,7 +79,7 @@ Begum/
 ## Ye bani kaise hai
 
 ### 1. Photos
-Room, dress, bag aur shoes ki photos AI image tool se bani hain. Prompts `PROMPTS.md` me hain. Products plain grey background par hain, taaki background saaf hat sake.
+Room, dress, bag aur shoes ki photos AI image tool se bani hain. Products plain grey background par hain, taaki background saaf hat sake.
 
 ### 2. Background hatana
 `tools/prepare_photos.py` (Python + OpenCV):
