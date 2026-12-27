@@ -14,21 +14,11 @@ Sab kuch photos aur JavaScript se bana hai. Koi framework ya build step nahi hai
 
 ## Kaise chalayein
 
-> `index.html` par seedha double-click karne se website **nahi chalegi**. Browser is tarah JavaScript modules aur photos load nahi karne deta. Neeche ka koi ek tareeka use karo.
-
-### Tareeka 1: VS Code + Live Server (sabse aasaan)
+> `index.html` par seedha double-click karne se website **nahi chalegi**. Browser is tarah JavaScript modules aur photos load nahi karne deta. Neeche wala tareeka use karo.
 
 1. VS Code me **File > Open Folder** se `Begum` folder kholo.
 2. Extensions me **Live Server** (Ritwick Dey) install karo.
 3. `index.html` par right-click karke **Open with Live Server** dabao.
-
-### Tareeka 2: Terminal (Node.js chahiye)
-
-```bash
-npm start
-```
-
-Terminal me jo link aaye (aam taur par `http://localhost:3000`), use browser me kholo.
 
 Internet chalu rakhna, kyunki Three.js aur fonts online se aate hain.
 
@@ -73,10 +63,7 @@ Begum/
 │   ├── ui.js               product panel, cart, checkout, shop page, menu
 │   └── report.js           sales report
 ├── favicon.ico             browser tab ka icon
-├── img/                    website me use hone wali photos (background hata hua)
-├── originals/              asli photos (sirf PC par, GitHub par nahi)
-├── tools/prepare_photos.py originals/ se img/ banane wala script (sirf PC par)
-└── package.json            npm start ke liye
+└── img/                    website me use hone wali photos (background hata hua)
 ```
 
 ---
@@ -87,7 +74,7 @@ Begum/
 Room, dress, bag aur shoes ki photos AI image tool se bani hain. Products plain grey background par hain, taaki background saaf hat sake.
 
 ### 2. Background hatana
-`tools/prepare_photos.py` (Python + OpenCV):
+Ek Python + OpenCV script se:
 - photo ke kinaron se grey rang seekhta hai
 - us rang ko hata deta hai, straps ke beech ki khaali jagah se bhi
 - kinare smooth karke transparent WebP banata hai
@@ -139,12 +126,6 @@ Hanger wala hissa pakka hai, isliye dress upar se tiki rehti hai aur neeche se l
 | `tagK` | price tag ka size. Chhoti cheez ke liye 1 se kam, jaise 0.62 |
 | `sizes` | alag size list, jaise shoes ke liye |
 | `model` | "On model" photo ka naam (zaroori nahi) |
-
-**Photos dobara banana:**
-```bash
-pip install opencv-python numpy
-python tools/prepare_photos.py
-```
 
 ---
 

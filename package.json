@@ -1,9 +1,0 @@
-{
-  "name": "begum-boutique",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Photo se bani virtual fashion boutique, asli kapde jaisi physics ke saath",
-  "scripts": {
-    "start": "npx --yes serve ."
-  }
-}
