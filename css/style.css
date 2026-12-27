@@ -66,3 +66,4 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0 0 8px}.two
 .focus #hot,.adding #hot{display:none}
 .grid img{padding:10px}
 @media(max-width:420px){#rooms button{font-size:15px;padding:0 2px}#b-bag{width:54px}}
+#load{background:#3a000b;color:#f3cf94}#load b{background:#f3cf9430}#load i{background:#f3cf94}#load img{display:block;margin:0 auto 14px;width:min(46vw,200px);height:auto}

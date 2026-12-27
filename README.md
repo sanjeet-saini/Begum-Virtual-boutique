@@ -1,4 +1,8 @@
+<p align="center"><img src="img/logo.webp" alt="Begum logo" width="180"></p>
+
 # Begum: virtual boutique
+
+**Live:** https://sanjeet-saini.github.io/Begum-Virtual-boutique/
 
 Ek fashion dukaan jisme aap room-room ghoomte ho. Dresses rail par latki hain aur asli kapde jaisi hilti hain, price tags jhoolte hain, aur "Add to bag" dabane par product udkar shopping bag me girta hai.
 
@@ -68,6 +72,7 @@ Begum/
 │   ├── soft.js             WebGL na ho to 2D canvas wala tareeka
 │   ├── ui.js               product panel, cart, checkout, shop page, menu
 │   └── report.js           sales report
+├── favicon.ico             browser tab ka icon
 ├── img/                    website me use hone wali photos (background hata hua)
 ├── originals/              asli photos (sirf PC par, GitHub par nahi)
 ├── tools/prepare_photos.py originals/ se img/ banane wala script (sirf PC par)

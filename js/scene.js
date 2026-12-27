@@ -23,19 +23,22 @@ const flat = (map, o = {}) => { const m = new THREE.MeshBasicMaterial({ map, tra
 const shade = map => new THREE.MeshDepthMaterial({ map, alphaTest: .5, side: THREE.DoubleSide });
 
 export async function boot(cv, handlers, progress) {
-  canvas = cv; on = handlers; const names = [...ROOMS.map(r => r.img), ...PRODUCTS.map(p => p.img), 'shopper'], im = {}; let k = 0;
+  canvas = cv; on = handlers; const names = [...ROOMS.map(r => r.img), ...PRODUCTS.map(p => p.img), 'shopper', 'logo', 'logo-gold'], im = {}; let k = 0;
   await Promise.all(names.map(async n => { im[n] = await load(n); progress(++k / (names.length + 1)); }));
   scene = new THREE.Scene(); scene.background = new THREE.Color('#d2b088'); cam = new THREE.PerspectiveCamera(FOV, 1, 1, 60);
   const sun = new THREE.DirectionalLight('#fff', 1); sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 6, bottom: -6, near: 1, far: 30 }); sun.shadow.mapSize.set(2048, 1024); sun.shadow.radius = 9; sun.shadow.blurSamples = 14; sun.shadow.bias = -.0004; scene.add(sun, sun.target); scene.userData.sun = sun;
-  const rt0 = ROOMS.map(r => tex(im[r.img])), sign = canvasTex(1024, 320, (c, w, h) => { c.font = `200px "Rozha One", Georgia, serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = 'rgba(70,35,10,.55)'; c.shadowBlur = 14; c.shadowOffsetX = 9; c.shadowOffsetY = 10; const g = c.createLinearGradient(0, 60, 0, 260); g.addColorStop(0, '#a97a35'); g.addColorStop(.5, '#6b4517'); g.addColorStop(1, '#8c6128'); c.fillStyle = g; c.fillText(BRAND, w / 2, h / 2, w - 60); });
+  const rt0 = ROOMS.map(r => tex(im[r.img])), sign = canvasTex(1024, 1024, (c, w) => { // deewar par logo aur naam
+    c.shadowColor = 'rgba(60,28,8,.55)'; c.shadowBlur = 26; c.shadowOffsetX = 14; c.shadowOffsetY = 18; c.drawImage(im.logo, 172, 30, 680, 680);
+    c.shadowBlur = 12; c.shadowOffsetX = 7; c.shadowOffsetY = 8; c.font = `190px "Rozha One", Georgia, serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; const g = c.createLinearGradient(0, 770, 0, 950); g.addColorStop(0, '#a97a35'); g.addColorStop(.5, '#6b4517'); g.addColorStop(1, '#8c6128'); c.fillStyle = g; c.fillText(BRAND, w / 2, 860, w - 60);
+  });
   const post = canvasTex(64, 1024, (c, w, h) => { c.drawImage(im[ROOMS[0].img], 892, 440, 46, 1020, 0, 0, w, h); const g = c.createLinearGradient(0, 0, w, 0); g.addColorStop(0, 'rgba(90,50,15,.42)'); g.addColorStop(.16, 'rgba(255,235,205,.28)'); g.addColorStop(.6, 'rgba(255,235,205,0)'); g.addColorStop(1, 'rgba(90,50,15,.46)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
   for (let i = -2; i <= 2; i++) { // peeche ki photos, camera ke saath bichhti rehti hain
-    const g = new THREE.Group(), b = new THREE.Mesh(new THREE.PlaneGeometry(W, H), flat(rt0[0], { transparent: false })), s = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .469), flat(sign)); s.position.set(0, Y(372), .01); s.renderOrder = 1;
+    const g = new THREE.Group(), b = new THREE.Mesh(new THREE.PlaneGeometry(W, H), flat(rt0[0], { transparent: false })), s = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), flat(sign)); s.position.set(0, Y(352), .01); s.renderOrder = 1;
     const p = new THREE.Mesh(new THREE.PlaneGeometry(.2, H), flat(post)); p.position.set(W / 2, 0, .02); p.renderOrder = 2; g.add(b, s, p); g.userData.b = b; scene.add(g); backs.push(g);
   } backs.tex = rt0;
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(W * 6, H), new THREE.ShadowMaterial({ color: '#3b1f08', opacity: .36, depthTest: false, depthWrite: false })); sh.receiveShadow = true; sh.renderOrder = 3; scene.add(sh); scene.userData.sh = sh;
   for (const p of PRODUCTS) { const it = items[p.id] = build(p, im[p.img]); scene.add(it.world); place(it); it.pos.copy(it.at); settle(it); }
-  shopper = buildShopper(im.shopper); scene.add(shopper); art = { photos: ROOMS.map(r => im[r.img]), sign: sign.image, post: post.image };
+  shopper = buildShopper(im.shopper, im['logo-gold']); scene.add(shopper); art = { photos: ROOMS.map(r => im[r.img]), sign: sign.image, post: post.image };
   try { if (window.__soft) throw Error('test'); startGL(); } catch (e) { console.warn('WebGL nahi mila, 2D canvas chalega:', e.message); startSoft(); }
   new ResizeObserver(resize).observe(canvas.parentElement); progress(1); if (!window.__still) requestAnimationFrame(loop);
 }
@@ -58,10 +61,10 @@ function build(p, im) {
   if (N === 2) for (const o of it.parts) { const g = new THREE.Mesh(o.geometry, o.material); g.customDepthMaterial = o.customDepthMaterial; g.castShadow = o.castShadow; g.renderOrder = o.renderOrder; g.frustumCulled = false; g.matrixAutoUpdate = false; it.ghosts.push([g, o]); scene.add(g); }
   return it;
 }
-function buildShopper(im) {
+function buildShopper(im, logo) {
   const g = new THREE.Group(), w = im.width, h = im.height, u = 1.6 / w, rim = Math.round(h * .338), back = Math.round(h * .306), map = tex(im); // rim: saamne ki deewar ka upari kinara
   const cv = f => canvasTex(w, h, c => { c.drawImage(im, 0, 0); f(c); });
-  const front = cv(c => { c.globalCompositeOperation = 'destination-in'; c.beginPath(); c.rect(0, rim, w, h); c.rect(0, 0, w, back - 2); c.rect(w * .255, back - 3, w * .068, rim); c.rect(w * .70, back - 3, w * .07, rim); c.fill(); c.globalCompositeOperation = 'source-over'; const s = c.createLinearGradient(0, 0, w, 0); s.addColorStop(0, 'rgba(255,255,255,.10)'); s.addColorStop(.35, 'rgba(255,255,255,0)'); c.globalCompositeOperation = 'source-atop'; c.fillStyle = s; c.fillRect(0, 0, w, h); const t = c.createLinearGradient(0, h * .6, 0, h * .76); t.addColorStop(0, '#f1d9a2'); t.addColorStop(.5, '#b98a3e'); t.addColorStop(1, '#e6c480'); c.fillStyle = t; c.font = `${w * .2}px "Rozha One", Georgia, serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(BRAND, w / 2, h * .68, w * .76); });
+  const front = cv(c => { c.globalCompositeOperation = 'destination-in'; c.beginPath(); c.rect(0, rim, w, h); c.rect(0, 0, w, back - 2); c.rect(w * .255, back - 3, w * .068, rim); c.rect(w * .70, back - 3, w * .07, rim); c.fill(); c.globalCompositeOperation = 'source-over'; const s = c.createLinearGradient(0, 0, w, 0); s.addColorStop(0, 'rgba(255,255,255,.10)'); s.addColorStop(.35, 'rgba(255,255,255,0)'); c.globalCompositeOperation = 'source-atop'; c.fillStyle = s; c.fillRect(0, 0, w, h); c.drawImage(logo, w * .275, h * .40, w * .45, w * .45); const t = c.createLinearGradient(0, h * .76, 0, h * .9); t.addColorStop(0, '#f1d9a2'); t.addColorStop(.5, '#b98a3e'); t.addColorStop(1, '#e6c480'); c.fillStyle = t; c.font = `${w * .17}px "Rozha One", Georgia, serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(BRAND, w / 2, h * .82, w * .76); });
   const geo = () => { const q = new THREE.PlaneGeometry(1.6, h * u, 16, 24); q.translate(0, h * u / 2, 0); return q; }, A = new THREE.Mesh(geo(), flat(map)), B = new THREE.Mesh(geo(), flat(front)); A.renderOrder = 5; B.renderOrder = 40; B.position.z = .02; g.add(A, B); g.userData = { A, B, rest: A.geometry.attributes.position.array.slice(), rim: (h - rim) * u, art: { back: im, front: front.image } }; g.visible = false; for (const o of g.children) o.layers.set(1), o.frustumCulled = false; return g;
 }
 function bendShopper(sway, puff) { const { A, B, rest, rim } = shopper.userData, top = 2.4 - rim; for (const m of [A, B]) { const a = m.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const x = rest[i * 3], y = rest[i * 3 + 1], k = Math.max(0, (y - rim) / top), b = y < rim ? Math.sin(y / rim * Math.PI) : 0; a.setXY(i, x * (1 + puff * b) + sway * k * k, y - Math.abs(sway) * k * k * .25); } a.needsUpdate = true; } }
